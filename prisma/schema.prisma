@@ -1,0 +1,113 @@
+// Portfolio Website Prisma Schema
+// This schema caches portfolio data from Google Sheets
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Cache for portfolio data fetched from Google Sheets
+model PortfolioCache {
+  id        String   @id @default(cuid())
+  section   String   @unique // e.g., "profile", "skills", "projects", "experience"
+  data      String   // JSON string of the data
+  updatedAt DateTime @updatedAt
+}
+
+// Profile information
+model Profile {
+  id          String   @id @default(cuid())
+  name        String
+  age         Int
+  title       String   // Job title
+  tagline     String   // Short tagline
+  bio         String   // Full biography
+  email       String?
+  phone       String?
+  location    String?
+  website     String?
+  avatar      String?  // URL to avatar image
+  resume      String?  // URL to resume PDF
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Skills section
+model Skill {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // e.g., "Frontend", "Backend", "Tools"
+  level       Int      // 1-100
+  icon        String?  // Icon name or URL
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Projects/Portfolio items
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  longDesc    String?  // Detailed description
+  image       String?  // Project thumbnail
+  demoUrl     String?  // Live demo URL
+  githubUrl   String?  // GitHub repository URL
+  technologies String? // JSON array of technologies
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Work experience
+model Experience {
+  id          String   @id @default(cuid())
+  company     String
+  position    String
+  location    String?
+  startDate   String
+  endDate     String?  // Null if current
+  description String
+  achievements String? // JSON array of achievements
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Education
+model Education {
+  id          String   @id @default(cuid())
+  institution String
+  degree      String
+  field       String?
+  startDate   String
+  endDate     String?
+  description String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Social links
+model SocialLink {
+  id          String   @id @default(cuid())
+  platform    String   // e.g., "github", "linkedin", "twitter"
+  url         String
+  icon        String?  // Icon name
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Site configuration
+model SiteConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  updatedAt   DateTime @updatedAt
+}
